@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FindIt helps university communities report and reunite lost belongings.">
+  <meta name="theme-color" content="#080D0C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230D1513'/%3E%3Cpath d='M12 29V11h12a7 7 0 0 1 0 14h-6m8-1 7 7' fill='none' stroke='%2343F5B3' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>FindIt | Campus Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FindIt home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 23V9h9.5a5 5 0 0 1 0 10H12"/><path d="m18 19 7 7"/><circle cx="16.5" cy="14" r="2.5"/></svg></span><span>Find<span class="brand-green">It</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span> Overview</button>
+        <button class="nav-link" data-view="lost"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/><path d="M8 10.8h5.6"/></svg></span> Lost items</button>
+        <button class="nav-link" data-view="found"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span> Found items</button>
+        <button class="nav-link" data-view="matches"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span> Smart matches <span class="nav-count" id="matchNavCount">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Lost something?</strong><p>Report it and let your campus community help.</p><button class="help-button" id="sideReportBtn">Create a report <span>→</span></button></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Campus community</strong><small>FindIt workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="top-actions"><span class="campus-pill"><i></i> Campus network</span><button class="top-report" id="topReportBtn">＋ Report an item</button></div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow" id="todayLabel">CAMPUS LOST & FOUND</p><h1 id="pageTitle">Good day. Let's find what's missing.</h1><p class="subtitle" id="pageSubtitle">A little help from your campus community goes a long way.</p></div>
+          <div class="welcome-art"><span class="art-spark">✳</span><div class="art-circle">⌕</div><span class="art-dot"></span></div>
+        </div>
+
+        <section class="stats-grid" id="statsGrid" aria-label="Item statistics">
+          <article class="stat-card"><div class="stat-top"><span>Lost reports</span><span class="stat-icon lost-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span></div><strong id="lostStat">0</strong><small>Items waiting to be found</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Found reports</span><span class="stat-icon found-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.3"/></svg></span></div><strong id="foundStat">0</strong><small>Items reported by students</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Possible matches</span><span class="stat-icon match-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/></svg></span></div><strong id="matchStat">0</strong><small>Potential lost-and-found pairs</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Reunited</span><span class="stat-icon done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span></div><strong id="resolvedStat">0</strong><small>Reports marked as resolved</small></article>
+        </section>
+
+        <section class="quick-row">
+          <button class="quick-card quick-lost" id="quickLost"><span class="quick-symbol">⌕</span><span><strong>I've lost something</strong><small>Tell the campus what you're missing.</small></span><b>→</b></button>
+          <button class="quick-card quick-found" id="quickFound"><span class="quick-symbol">⌖</span><span><strong>I've found something</strong><small>Help its owner find it again.</small></span><b>→</b></button>
+        </section>
+
+        <section class="content-panel">
+          <div class="panel-heading"><div><p class="eyebrow">COMMUNITY BOARD</p><h2 id="listHeading">Recent reports</h2></div><button class="text-button" id="viewAllBtn">View all reports <span>→</span></button></div>
+          <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, descriptions or locations..." aria-label="Search reports"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Electronics</option><option>Accessories</option><option>Books & Notes</option><option>Keys & Cards</option><option>Clothing</option><option>Other</option></select><select id="sortFilter" aria-label="Sort reports"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+          <div class="filter-tabs"><button class="filter-tab selected" data-filter="all">All reports</button><button class="filter-tab" data-filter="lost">Lost</button><button class="filter-tab" data-filter="found">Found</button></div>
+          <div class="item-grid" id="itemGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No reports found</h3><p>Try another search or create a new report.</p><button class="primary-button" id="emptyReportBtn">＋ Create a report</button></div>
+        </section>
+
+        <section class="match-callout"><div class="match-callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></div><div><strong>Let smart matching do the searching.</strong><p>FindIt checks new lost and found reports for similar names, categories and details.</p></div><button id="seeMatchesBtn">Explore matches →</button></section>
+        <footer>FindIt <span>·</span> Built for a more helpful campus community <span class="footer-right">Prototype · Data stored on this device</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header"><div><p class="eyebrow">COMMUNITY REPORT</p><h2 id="modalTitle">Report an item</h2><p>Share a few details to help reunite an item with its owner.</p></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+      <form id="reportForm">
+        <div class="form-row"><label>Report type<select id="reportType" required><option value="lost">I've lost an item</option><option value="found">I've found an item</option></select></label><label>Category<select id="itemCategory" required><option>Electronics</option><option>Accessories</option><option>Books & Notes</option><option>Keys & Cards</option><option>Clothing</option><option>Other</option></select></label></div>
+        <label>Item name<input id="itemName" maxlength="55" placeholder="e.g. Black wireless headphones" required></label>
+        <label>Description<textarea id="itemDescription" rows="3" maxlength="300" placeholder="Add identifying details, colour, brand or other helpful information..." required></textarea></label>
+        <div class="form-row"><label>Location<input id="itemLocation" maxlength="70" placeholder="e.g. Library, Block A" required></label><label>Date<input id="itemDate" type="date" required></label></div>
+        <label>Contact information <input id="itemContact" maxlength="80" placeholder="Email or campus contact (optional)"></label>
+        <p class="privacy-note">For privacy, avoid posting passwords, student ID numbers or sensitive personal information.</p>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Publish report <span>→</span></button></div>
+      </form>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal details-modal">
+      <div class="modal-header"><div><p class="eyebrow">REPORT DETAILS</p><h2 id="detailsTitle">Item details</h2><p id="detailsIntro">Review this campus report.</p></div><button class="close-button" id="closeDetails" aria-label="Close details">×</button></div>
+      <div class="details-content" id="detailsContent"></div>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="closeDetailsAction">Close</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop hidden" id="resolveModal" role="dialog" aria-modal="true" aria-labelledby="resolveTitle">
+    <div class="modal resolve-modal">
+      <div class="modal-header"><div><p class="eyebrow">RECOVERY UPDATE</p><h2 id="resolveTitle">Mark as resolved?</h2><p id="resolveMessage">Confirm that this report has been reunited with its owner.</p></div><button class="close-button" id="closeResolve" aria-label="Close confirmation">×</button></div>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancelResolve">Keep open</button><button type="button" class="primary-button" id="confirmResolve">Mark resolved <span>→</span></button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
