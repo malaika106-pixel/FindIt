@@ -48,6 +48,11 @@ The first launch includes clearly fictional sample reports to demonstrate the in
 ## Original contribution
 The project-specific interface, report workflow, LocalStorage persistence, filters, status updates and matching-score logic are implemented for this prototype.
 
+## Team Contributions
+
+- **Malaika Sajjad:** Project development, implementation, and integration.
+- **Warisha Sajjad:** Application testing and testing documentation.
+
 ## Acknowledgements
 Uses Google Fonts (DM Sans and Manrope) when an internet connection is available. The app itself works without external APIs.
 
