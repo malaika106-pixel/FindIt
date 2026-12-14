@@ -16,7 +16,7 @@ Refresh the page	Passed
 Open on mobile layout	Passed
 
 ## Issues Found
-To be completed after testing.
+NO ISSUE FOUND AFTER TESTING
 
 ## Tested By
 Warisha Sajjad
