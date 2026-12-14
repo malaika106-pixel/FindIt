@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">FindIt</title>
+  <desc id="desc">A violet and cyan location pin with a magnifying lens and discovery sparkle.</desc>
+  <defs>
+    <linearGradient id="mark" x1="12" y1="10" x2="51" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="22" y1="17" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="#10172A"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="18.5" stroke="#8B5CF6" stroke-opacity=".25"/>
+  <path d="M31.5 52.5S14 35.4 14 24.5a17.5 17.5 0 1 1 35 0c0 10.9-17.5 28-17.5 28Z" stroke="url(#mark)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="24" r="8.1" fill="#10172A" stroke="url(#lens)" stroke-width="3.2"/>
+  <path d="m35 30 9 9" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="m48 8 1.7 4.3L54 14l-4.3 1.7L48 20l-1.7-4.3L42 14l4.3-1.7L48 8Z" fill="#22D3EE"/>
+  <circle cx="13" cy="45" r="1.5" fill="#8B5CF6"/>
+</svg>

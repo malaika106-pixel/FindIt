@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">FindIt</title>
+  <defs>
+    <linearGradient id="mark" x1="8" y1="7" x2="39" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="#10172A"/>
+  <path d="M23.5 40S10 27 10 18.5a13.5 13.5 0 1 1 27 0C37 27 23.5 40 23.5 40Z" stroke="url(#mark)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="22" cy="18" r="6.2" fill="#10172A" stroke="#C4B5FD" stroke-width="2.8"/>
+  <path d="m26.5 22.5 6.3 6.3" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="m38 5 1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2L38 5Z" fill="#22D3EE"/>
+</svg>
